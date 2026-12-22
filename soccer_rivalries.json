@@ -1,0 +1,41 @@
+{
+  "eng.1": [
+    ["ARS", "TOT", "North London derby"],
+    ["LIV", "EVE", "Merseyside derby"],
+    ["MAN", "MNC", "Manchester derby"],
+    ["MAN", "LIV", "Historic rivalry: Manchester United and Liverpool"],
+    ["MAN", "LEE", "Roses rivalry"],
+    ["NEW", "SUN", "Tyne-Wear derby"],
+    ["BHA", "CRY", "Brighton and Palace rivalry"],
+    ["CHE", "TOT", "London rivalry: Chelsea and Tottenham"],
+    ["ARS", "CHE", "London rivalry: Arsenal and Chelsea"],
+    ["CHE", "FUL", "West London derby"],
+    ["BRE", "FUL", "West London derby"],
+    ["CHE", "BRE", "West London derby"],
+    ["MAN", "ARS", "Manchester United and Arsenal rivalry"],
+    ["MNC", "LIV", "Manchester City and Liverpool rivalry"],
+    ["MNC", "ARS", "Manchester City and Arsenal rivalry"],
+    ["CHE", "LEE", "Chelsea and Leeds rivalry"],
+    ["AVL", "COV", "West Midlands derby"],
+    ["HUL", "LEE", "Yorkshire derby"]
+  ],
+  "esp.1": [
+    ["BAR", "RMA", "El Clásico"],
+    ["RMA", "ATM", "Madrid derby"],
+    ["BAR", "ESP", "Barcelona derby"],
+    ["SEV", "BET", "Seville derby"],
+    ["ATH", "RSO", "Basque derby"],
+    ["BAR", "ATM", "Barcelona and Atlético rivalry"],
+    ["VAL", "LEV", "Valencia derby"],
+    ["VAL", "VIL", "Valencian Community derby"],
+    ["DEP", "CEL", "Galician derby"],
+    ["GET", "RAY", "Madrid area derby"],
+    ["ATM", "RAY", "Madrid area derby"],
+    ["ATM", "GET", "Madrid area derby"],
+    ["ATH", "ALA", "Basque derby"],
+    ["RSO", "ALA", "Basque derby"],
+    ["OSA", "ATH", "Osasuna and Athletic rivalry"],
+    ["OSA", "RSO", "Osasuna and Real Sociedad rivalry"],
+    ["BAR", "ATH", "Historic rivalry: Barcelona and Athletic Club"]
+  ]
+}

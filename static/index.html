@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Banger Board</title>
+<meta name="description" content="Which games are worth watching, and where.">
+<meta name="theme-color" content="#eef3f7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0d161e" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Banger Board">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/180.png">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><ellipse cx='16' cy='20' rx='14' ry='7' fill='%23111'/><ellipse cx='16' cy='14' rx='14' ry='7' fill='%23445'/></svg>">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1><span id="title">NHL schedule</span> <span id="season"></span></h1>
+  <div class="sports" role="group" aria-label="Sport">
+    <button type="button" data-sport="hockey">Hockey</button>
+    <button type="button" id="soccer">Soccer</button>
+    <button type="button" data-sport="baseball">Baseball</button>
+    <button type="button" data-sport="football">Football</button>
+  </div>
+  <div class="sports leagues soccer-only" role="group" aria-label="Soccer league">
+    <button type="button" data-sport="soccer">Premier League</button>
+    <button type="button" data-sport="laliga">La Liga</button>
+  </div>
+  <div class="sports views" role="group" aria-label="View">
+    <button type="button" data-view="schedule">Schedule</button>
+    <button type="button" data-view="standings">Standings</button>
+    <button type="button" data-view="stats">Stats</button>
+  </div>
+  <div class="actions">
+    <button id="hot" type="button" aria-pressed="false">Hot list</button>
+    <button id="edit-favorites" type="button">Favorite teams</button>
+    <button id="use-phone" type="button">Use on phone</button>
+  </div>
+</header>
+<p id="status" role="status"></p>
+<main>
+  <section id="best" aria-labelledby="best-title" hidden>
+    <h2 id="best-title">Best of the next 7 days</h2>
+    <ol id="best-list"></ol>
+  </section>
+
+  <div class="controls">
+    <div class="week">
+      <button id="prev" type="button" aria-label="Previous week">&lsaquo;</button>
+      <button id="today" type="button">Today</button>
+      <button id="next" type="button" aria-label="Next week">&rsaquo;</button>
+      <label class="sr" for="date">Week starting</label>
+      <input id="date" type="date">
+    </div>
+    <label>Teams <select id="team"></select></label>
+    <label>Rating
+      <select id="min">
+        <option value="">Any</option><option value="Good">Solid or better</option><option value="Great">Bangers only</option>
+      </select></label>
+    <label>Sort
+      <select id="sort"><option value="time">Time</option><option value="rating">Rating</option></select></label>
+    <label class="keep local-tv">Home team (local TV) <select id="home"></select></label>
+    <label class="keep local-tv region">Channels
+      <select id="region"><option value="both">US and Canada</option><option value="US">US</option><option value="CA">Canada</option></select></label>
+    <label class="check local-tv"><input id="national" type="checkbox"> <span id="national-text">National TV only</span></label>
+    <label class="check keep"><input id="hide" type="checkbox"> Hide scores</label>
+    <label class="check keep"><input id="logos" type="checkbox" checked> Team logos</label>
+  </div>
+
+  <div id="games"></div>
+  <p class="note soccer-only">Channels are for the US, and some are announced only a few days ahead. League matches only, not cups or European games. Times are in your local time zone.</p>
+  <p class="note baseball-only">Team channels are usually available only in that team's area. Choose your home team to include its local channels. Channels and starting pitchers are announced closer to each game, and ratings change when pitchers are named. Times are in your local time zone.</p>
+  <p class="note football-only">Channels are for the US. Sunday afternoon games on CBS and FOX are regional: each area gets only some of them, and both teams' home areas always get theirs. Choose your home team to count its games as local TV. Preseason games are listed but not rated. Times are in your local time zone.</p>
+  <p class="note hockey-only">Home and away channels are usually available only in that team's area, so what you can watch depends on where you live. Choose your home team to include its local channels. Center Ice is an estimate: it carries games from outside your area that aren't on US national TV, but not necessarily every one. Times are in your local time zone.</p>
+  <div id="tables" aria-live="polite"></div>
+</main>
+<footer>
+  <p>Unofficial fan site. Not affiliated with or endorsed by the NHL, MLB, NFL, Premier League, La Liga or any team or broadcaster. Team names and logos belong to their owners.</p>
+  <p>Schedules, scores and channels come from the NHL's and MLB's public data and from ESPN's, and may be late or wrong. Ratings are this site's own opinion. Check your TV provider before game time.</p>
+</footer>
+
+<dialog id="favorites" aria-labelledby="favorites-title">
+  <form method="dialog">
+    <h2 id="favorites-title">Favorite teams</h2>
+    <p>Favorites are highlighted and can be filtered. They don't change ratings. Saved on this device.</p>
+    <div id="team-list"></div>
+    <button class="primary">Done</button>
+  </form>
+</dialog>
+<dialog id="phone" aria-labelledby="phone-title">
+  <form method="dialog">
+    <h2 id="phone-title">Use on your phone</h2>
+    <div id="phone-body"></div>
+    <button class="primary">Done</button>
+  </form>
+</dialog>
+<noscript>This page needs JavaScript.</noscript>
+<script src="app.js"></script>
+</body>
+</html>
