@@ -1,0 +1,21 @@
+{
+  "_about": "World Juniors settings. strength: how good each country usually is at this tournament, 0 to 1, before any games are played (results take over as the tournament goes on). rivalries: [team, team, name]. us_tv: the US channel, and the games it doesn't carry, by date and teams, or by round.",
+  "strength": {
+    "CAN": 1.0, "USA": 1.0, "SWE": 0.9, "FIN": 0.85, "CZE": 0.85, "SVK": 0.65, "RUS": 0.9,
+    "SUI": 0.5, "LAT": 0.4, "GER": 0.4, "NOR": 0.3, "KAZ": 0.3, "DEN": 0.3, "AUT": 0.3
+  },
+  "rivalries": [
+    ["CAN", "USA", "Canada v USA"],
+    ["SWE", "FIN", "Sweden v Finland"],
+    ["CZE", "SVK", "Czechia v Slovakia"],
+    ["CAN", "SWE", "Canada v Sweden"],
+    ["CAN", "FIN", "Canada v Finland"],
+    ["USA", "SWE", "USA v Sweden"],
+    ["USA", "FIN", "USA v Finland"]
+  ],
+  "us_tv": {
+    "network": "NHLN",
+    "skip_rounds": ["Relegation Round"],
+    "skip_games": [["2026-12-31", "SVK", "FIN"]]
+  }
+}

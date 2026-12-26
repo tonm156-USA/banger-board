@@ -35,7 +35,15 @@ SPORTS.football = {
     scoring_form: "Points and form", rivalry: "Rivalry",
   },
 };
+SPORTS.wjc = {
+  ...SPORTS.hockey, saved: "wjc", title: "World Juniors schedule", noPlayers: true,
+  parts: {
+    stakes: "What's at stake", quality: "Team quality", evenness: "Evenness",
+    rivalry: "Rivalry", home_crowd: "Home crowd",
+  },
+};
 const isSoccer = () => sport === "soccer" || sport === "laliga";
+const isHockey = () => sport === "hockey" || sport === "wjc";
 // True for the website version, which has no PC behind it.
 const HOSTED = document.documentElement.hasAttribute("data-hosted");
 // Friendlier names for the feed's abbreviations; anything else is shown as is.
@@ -61,6 +69,7 @@ function loadSettings() {
 }
 if (read("sport") in SPORTS) sport = read("sport");
 if (isSoccer()) write("league", sport);
+if (isHockey()) write("hockeyLeague", sport);
 loadSettings();
 
 const nothing = () => ({ games: [], teams: [], byAbbrev: {} });
@@ -271,7 +280,7 @@ function renderHot() {
   const out = [el("h2", "", "Hot list: Bangers in the next 7 days"),
     el("p", "quiet", isSoccer() ? "Every Banger, including matches whose US channel isn't announced yet. Team and rating filters don't apply here."
       : `Every Banger on ${tv}${sport === "baseball" ? ", plus games whose channels aren't announced yet" : ""}. `
-      + (home ? "" : "Choose your home team above to include its local channels. ")
+      + (home || sport === "wjc" ? "" : "Choose your home team above to include its local channels. ")
       + "Team and rating filters don't apply here.")];
   if (week.length) out.push(...byDay(week));
   else {
@@ -366,6 +375,8 @@ function renderTables() {
   } else if (view === "standings") {
     if (t.basis) out.push(el("p", "basis", `Final standings from the ${t.basis}. This season hasn't started yet.`));
     out.push(...t.standings.flatMap(standingsTable));
+  } else if (SPORTS[sport].noPlayers) {
+    out.push(el("p", "empty", "Player stats aren't available for this tournament. Standings are under Standings."));
   } else {
     out.push(rosterPicker());
     if (settings.roster && data.byAbbrev[settings.roster]) out.push(...renderRoster());
@@ -525,20 +536,22 @@ async function update() {
 
 function showSport() {
   const { title } = SPORTS[sport];
-  for (const [name, on] of [["soccer", isSoccer()], ["hockey", sport === "hockey"], ["baseball", sport === "baseball"], ["football", sport === "football"]])
+  for (const [name, on] of [["soccer", isSoccer()], ["hockey", sport === "hockey"], ["wjc", sport === "wjc"], ["hockeys", isHockey()], ["baseball", sport === "baseball"], ["football", sport === "football"]])
     document.body.classList.toggle(name, on);
   $("title").textContent = title;
   document.title = `${title} · Banger Board`;
   $("season").textContent = "";
   for (const b of document.querySelectorAll("[data-sport]")) b.setAttribute("aria-pressed", b.dataset.sport === sport);
   $("soccer").setAttribute("aria-pressed", isSoccer());
+  $("hockey").setAttribute("aria-pressed", isHockey());
   syncControls(); render(); update();
 }
 function choose(next) {
   if (next === sport) return;
   sport = next;
   write("sport", sport);
-  if (isSoccer()) write("league", sport);  // Soccer returns to the league used last
+  if (isSoccer()) write("league", sport);  // Soccer and Hockey return to the league used last
+  if (isHockey()) write("hockeyLeague", sport);
   loadSettings(); opened.clear();
   data = nothing(); version = null;
   anchor = midnight(new Date());  // seasons differ, so start from today
@@ -547,6 +560,9 @@ function choose(next) {
 for (const b of document.querySelectorAll("[data-sport]")) b.addEventListener("click", () => choose(b.dataset.sport));
 $("soccer").addEventListener("click", () => {
   if (!isSoccer()) choose(read("league") in SPORTS ? read("league") : "soccer");
+});
+$("hockey").addEventListener("click", () => {
+  if (!isHockey()) choose(read("hockeyLeague") === "wjc" ? "wjc" : "hockey");
 });
 
 for (const id of ["team", "min", "sort", "region", "home"])

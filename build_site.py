@@ -13,9 +13,12 @@ from baseball_data import BaseballStore
 from football_data import FootballStore
 from nhl_data import Store
 from soccer_data import soccer_stores
+from wjc_data import WJCStore
 from store import ROOT, write_json
 
 SITE = ROOT / "site"
+# Short tournaments: if their feed fails, publish the rest rather than nothing.
+OPTIONAL = {"wjc"}
 
 
 def phone_file(url):
@@ -30,6 +33,9 @@ def build(stores, site=SITE, url=None):
     for sport, store in stores.items():
         store.update()
         if not store.status()["ready"]:
+            if sport in OPTIONAL:
+                print(f"No {sport} data; building the rest.")
+                continue
             # Stop here, so the website already online stays as it is.
             raise SystemExit(f"No {sport} data, so nothing was built.")
     if site.exists():
@@ -51,4 +57,4 @@ def build(stores, site=SITE, url=None):
 
 if __name__ == "__main__":
     sys.stdout.reconfigure(line_buffering=True)
-    build({"hockey": Store(), **soccer_stores(), "baseball": BaseballStore(), "football": FootballStore()}, url=os.environ.get("SITE_URL"))
+    build({"hockey": Store(), "wjc": WJCStore(), **soccer_stores(), "baseball": BaseballStore(), "football": FootballStore()}, url=os.environ.get("SITE_URL"))

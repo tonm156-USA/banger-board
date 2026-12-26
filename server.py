@@ -13,6 +13,7 @@ from baseball_data import BaseballStore
 from football_data import FootballStore
 from nhl_data import Store
 from soccer_data import soccer_stores
+from wjc_data import WJCStore
 from store import ROOT
 
 # The only files that can ever be served.
@@ -111,7 +112,7 @@ def main():
             webbrowser.open(url)
         return
     Handler.phones_allowed = not args.local_only
-    Handler.stores = {"hockey": Store(), **soccer_stores(), "baseball": BaseballStore(), "football": FootballStore()}
+    Handler.stores = {"hockey": Store(), "wjc": WJCStore(), **soccer_stores(), "baseball": BaseballStore(), "football": FootballStore()}
     for store in Handler.stores.values():
         store.start()
     print(f"Banger Board is running.\n  On this PC:  {url}")

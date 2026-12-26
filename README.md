@@ -2,7 +2,7 @@
 
 Schedules and game ratings for the NHL, MLB, NFL, Premier League and La Liga.
 
-This season's schedule for every team, where to watch each game, and a rating for upcoming games. Choose **Hockey**, **Soccer**, **Baseball** or **Football** at the top of the page; Soccer then lets you pick the league and remembers your last choice.
+This season's schedule for every team, where to watch each game, and a rating for upcoming games. Choose **Hockey**, **Soccer**, **Baseball** or **Football** at the top of the page; Hockey and Soccer then let you pick the league (NHL or World Juniors; Premier League or La Liga) and remember your last choice.
 
 There are two ways to use it: on your PC (below), or as a [website that installs like an app](#put-it-online).
 
@@ -98,6 +98,24 @@ Football covers the NFL, using ESPN's public feed. Channels are for the US. Pres
 
 A **Banger** is 60 or more and **Solid** is 38 or more. Change these in `football_rating.py`.
 
+## World Juniors
+Under Hockey, **World Juniors** covers the IIHF World Junior Championship (under-20), every game from the group stage to the gold medal game, using TSN's public score feed. Knockout games are listed as "To be decided" until the teams are known, and are rated by their round meanwhile.
+
+- Channels: TSN and RDS in Canada, and NHL Network in the US. NHL Network doesn't carry every game; the ones it skips are listed under `us_tv` in `wjc_teams.json`, so update that for each tournament.
+- The feed has no standings, so the group tables are worked out here from the results. Ties are broken by goal difference, while the IIHF looks at results between the tied teams first, so a tied group may differ slightly from the official table.
+- The feed has no player stats, so Stats has none.
+- Between tournaments the last one stays on the page.
+
+| Factor | Points | Based on |
+|---|---|---|
+| What's at stake | 35 | The round (gold medal game highest), and in the group stage a quarter-final place or first place on the line |
+| Team quality | 25 | Each country's usual strength from `wjc_teams.json`, moving toward its results during the tournament |
+| Evenness | 20 | How closely matched the teams are |
+| Rivalry | 15 | `wjc_teams.json` |
+| Home crowd | 5 | Canada playing at home |
+
+A **Banger** is 54 or more and **Solid** is 36 or more. Change these in `wjc_rating.py`, and the starting strengths in `wjc_teams.json` (for example if Russia returns, or a country is promoted).
+
 ## How hockey ratings work
 Each upcoming game gets up to 100 points. Open "How it scored" on a game to see where they came from.
 
@@ -144,7 +162,7 @@ If you're offline, it shows the last copy you loaded, without team logos. To bui
 The app name is in `static/manifest.webmanifest` and `static/index.html`. The icons are in `static/icons`.
 
 ## Good to know
-- Data comes from the NHL's and MLB's own feeds and from ESPN's. They are free but unofficial, so they could change without notice. If it is unreachable, the app shows its saved copy and says how old it is.
+- Data comes from the NHL's and MLB's own feeds and from ESPN's and TSN's. They are free but unofficial, so they could change without notice. If it is unreachable, the app shows its saved copy and says how old it is.
 - Scores refresh about every 15 minutes while the page is open; this is not a live scoreboard.
 - Deleting the `data` folder is safe. The app downloads everything again.
 - Run the tests with `python -m unittest discover tests`.

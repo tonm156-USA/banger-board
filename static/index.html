@@ -19,10 +19,14 @@
 <header>
   <h1><span id="title">NHL schedule</span> <span id="season"></span></h1>
   <div class="sports" role="group" aria-label="Sport">
-    <button type="button" data-sport="hockey">Hockey</button>
+    <button type="button" id="hockey">Hockey</button>
     <button type="button" id="soccer">Soccer</button>
     <button type="button" data-sport="baseball">Baseball</button>
     <button type="button" data-sport="football">Football</button>
+  </div>
+  <div class="sports leagues hockeys-only" role="group" aria-label="Hockey league">
+    <button type="button" data-sport="hockey">NHL</button>
+    <button type="button" data-sport="wjc">World Juniors</button>
   </div>
   <div class="sports leagues soccer-only" role="group" aria-label="Soccer league">
     <button type="button" data-sport="soccer">Premier League</button>
@@ -61,7 +65,7 @@
       </select></label>
     <label>Sort
       <select id="sort"><option value="time">Time</option><option value="rating">Rating</option></select></label>
-    <label class="keep local-tv">Home team (local TV) <select id="home"></select></label>
+    <label class="keep local-tv home-team">Home team (local TV) <select id="home"></select></label>
     <label class="keep local-tv region">Channels
       <select id="region"><option value="both">US and Canada</option><option value="US">US</option><option value="CA">Canada</option></select></label>
     <label class="check local-tv"><input id="national" type="checkbox"> <span id="national-text">National TV only</span></label>
@@ -73,12 +77,13 @@
   <p class="note soccer-only">Channels are for the US, and some are announced only a few days ahead. League matches only, not cups or European games. Times are in your local time zone.</p>
   <p class="note baseball-only">Team channels are usually available only in that team's area. Choose your home team to include its local channels. Channels and starting pitchers are announced closer to each game, and ratings change when pitchers are named. Times are in your local time zone.</p>
   <p class="note football-only">Channels are for the US. Sunday afternoon games on CBS and FOX are regional: each area gets only some of them, and both teams' home areas always get theirs. Choose your home team to count its games as local TV. Preseason games are listed but not rated. Times are in your local time zone.</p>
+  <p class="note wjc-only">The IIHF World Junior Championship (under-20). In the US, NHL Network carries 27 of the 29 games; in Canada, TSN and RDS carry them all. Group tables are worked out here from the results, and the feed has no player stats. Times are in your local time zone.</p>
   <p class="note hockey-only">Home and away channels are usually available only in that team's area, so what you can watch depends on where you live. Choose your home team to include its local channels. Center Ice is an estimate: it carries games from outside your area that aren't on US national TV, but not necessarily every one. Times are in your local time zone.</p>
   <div id="tables" aria-live="polite"></div>
 </main>
 <footer>
-  <p>Unofficial fan site. Not affiliated with or endorsed by the NHL, MLB, NFL, Premier League, La Liga or any team or broadcaster. Team names and logos belong to their owners.</p>
-  <p>Schedules, scores and channels come from the NHL's and MLB's public data and from ESPN's, and may be late or wrong. Ratings are this site's own opinion. Check your TV provider before game time.</p>
+  <p>Unofficial fan site. Not affiliated with or endorsed by the NHL, IIHF, MLB, NFL, Premier League, La Liga or any team or broadcaster. Team names and logos belong to their owners.</p>
+  <p>Schedules, scores and channels come from the NHL's and MLB's public data and from ESPN's and TSN's, and may be late or wrong. Ratings are this site's own opinion. Check your TV provider before game time.</p>
 </footer>
 
 <dialog id="favorites" aria-labelledby="favorites-title">

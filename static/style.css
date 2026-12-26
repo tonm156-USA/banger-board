@@ -26,7 +26,8 @@ h2 { margin: 28px 0 10px; font-size: 1.2rem; }
 .sports button:last-child { border-radius: 0 6px 6px 0; }
 .sports [aria-pressed=true] { background: var(--ink); color: var(--bg); }
 body.soccer .local-tv, body:not(.hockey) .hockey-only, body:not(.soccer) .soccer-only, body:not(.baseball) .baseball-only,
-body:not(.football) .football-only, body.football .region { display: none !important; }
+body:not(.football) .football-only, body.football .region, body:not(.hockeys) .hockeys-only,
+body:not(.wjc) .wjc-only, body.wjc .home-team { display: none !important; }
 .actions { display: flex; flex-wrap: wrap; gap: 8px; }
 #hot[aria-pressed=true] { background: var(--accent); color: var(--bg); border-color: transparent; }
 .hot .controls > :not(.keep) { display: none; }
