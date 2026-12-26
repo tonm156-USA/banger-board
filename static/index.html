@@ -19,10 +19,10 @@
 <header>
   <h1><span id="title">NHL schedule</span> <span id="season"></span></h1>
   <div class="sports" role="group" aria-label="Sport">
-    <button type="button" id="hockey">Hockey</button>
-    <button type="button" id="soccer">Soccer</button>
-    <button type="button" data-sport="baseball">Baseball</button>
-    <button type="button" data-sport="football">Football</button>
+    <button type="button" id="hockey" data-group="hockey">Hockey</button>
+    <button type="button" id="soccer" data-group="soccer">Soccer</button>
+    <button type="button" data-sport="baseball" data-group="baseball">Baseball</button>
+    <button type="button" data-sport="football" data-group="football">Football</button>
   </div>
   <div class="sports leagues hockeys-only" role="group" aria-label="Hockey league">
     <button type="button" data-sport="hockey">NHL</button>
@@ -39,7 +39,8 @@
   </div>
   <div class="actions">
     <button id="hot" type="button" aria-pressed="false">Hot list</button>
-    <button id="edit-favorites" type="button">Favorite teams</button>
+    <button id="edit-favorites" type="button" aria-label="Favorite teams"><span class="long">Favorite teams</span><span class="short-label">Favorites</span></button>
+    <button id="edit-sports" type="button">Sports</button>
     <button id="use-phone" type="button">Use on phone</button>
   </div>
 </header>
@@ -58,6 +59,8 @@
       <label class="sr" for="date">Week starting</label>
       <input id="date" type="date">
     </div>
+    <button id="filters-toggle" class="keep" type="button" aria-expanded="false" aria-controls="filters">Filters<span id="filter-count"></span></button>
+    <div id="filters" class="filters keep" hidden>
     <label>Teams <select id="team"></select></label>
     <label>Rating
       <select id="min">
@@ -71,6 +74,7 @@
     <label class="check local-tv"><input id="national" type="checkbox"> <span id="national-text">National TV only</span></label>
     <label class="check keep"><input id="hide" type="checkbox"> Hide scores</label>
     <label class="check keep"><input id="logos" type="checkbox" checked> Team logos</label>
+    </div>
   </div>
 
   <div id="games"></div>
@@ -91,6 +95,14 @@
     <h2 id="favorites-title">Favorite teams</h2>
     <p>Favorites are highlighted and can be filtered. They don't change ratings. Saved on this device.</p>
     <div id="team-list"></div>
+    <button class="primary">Done</button>
+  </form>
+</dialog>
+<dialog id="sports" aria-labelledby="sports-title">
+  <form method="dialog">
+    <h2 id="sports-title">Sports</h2>
+    <p>Choose which leagues appear at the top of the page. Saved on this device.</p>
+    <div id="sport-list"></div>
     <button class="primary">Done</button>
   </form>
 </dialog>

@@ -16,6 +16,11 @@ SETTINGS = ROOT / "wjc_teams.json"
 PLAYOFF_ROUNDS = ("Quarter-Final Round", "Semi-Final Round", "Bronze Medal Game", "Gold Medal Game", "Relegation Round")
 CITIES = {"Rogers Place": "Edmonton", "Marchant Crane Centrium": "Red Deer"}
 STATIONS = {"RDSInfo": "RDSI", "RDS Info": "RDSI"}
+# Country flags from ESPN, by the same three-letter codes the feed uses. Only codes known to
+# have a flag are used; any other team shows its code instead.
+FLAG = "https://a.espncdn.com/combiner/i?img=/i/teamlogos/countries/500/{}.png&w=80&h=80"
+FLAGS = {"AUT", "BLR", "CAN", "CZE", "DEN", "FIN", "FRA", "GBR", "GER", "HUN", "ITA", "JPN", "KAZ",
+         "KOR", "LAT", "NOR", "POL", "RUS", "SLO", "SUI", "SVK", "SWE", "UKR", "USA"}
 COLUMNS = ["GP", "W", "OTW", "OTL", "L", "GF", "GA", "PTS"]
 LEGEND = ("Top 4 in each group reach the quarter-finals; the two last-placed teams play a relegation game. "
           "Wins are worth 3 points, overtime and shootout wins 2, overtime and shootout losses 1. "
@@ -42,7 +47,7 @@ def state_of(e):
 def clean_team(side, started):
     abbrev = side.get("shortName") or "TBD"
     return {"abbrev": abbrev, "place": "", "name": "To be decided" if abbrev == "TBD" else side.get("name") or abbrev,
-            "logo": "", "dark": "",
+            "logo": FLAG.format(abbrev.lower()) if abbrev in FLAGS else "", "dark": "",
             "score": side["score"] if started and isinstance(side.get("score"), int) else None}
 
 

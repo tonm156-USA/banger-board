@@ -31,6 +31,10 @@ Games marked **Center Ice: Likely** are probably on the US out-of-market package
 ## Hot list
 The **Hot list** button shows every Banger in the next 7 days that is on national TV or your home team's local TV. National TV follows the Channels setting. If there are none, it shows the next Banger after that. Press the button again to go back to the full schedule.
 
+## Choose your sports and filters
+- **Sports** (top right) chooses which leagues appear at the top of the page. A sport disappears when all its leagues are off, and a sport with only one league left shows no league row. At least one league stays on. The choice is saved on each device, so everyone picks their own, and leagues added later appear until turned off.
+- **Filters**, under the date, opens and closes the team, rating, sort, channel and other settings. It remembers whether it was open, and shows how many filters are narrowing the list (for example "Filters · 2 on").
+
 ## Soccer
 Soccer covers Premier League and La Liga matches, using ESPN's public feed. Each league has its own favorites and filters.
 

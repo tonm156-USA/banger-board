@@ -44,6 +44,22 @@ SPORTS.wjc = {
 };
 const isSoccer = () => sport === "soccer" || sport === "laliga";
 const isHockey = () => sport === "hockey" || sport === "wjc";
+
+// Which leagues appear at the top: each device can turn some off. Saved as the ones turned
+// off, so leagues added later show up on their own.
+const GROUPS = { hockey: ["hockey", "wjc"], soccer: ["soccer", "laliga"], baseball: ["baseball"], football: ["football"] };
+const GROUP_NAMES = { hockey: "Hockey", soccer: "Soccer", baseball: "Baseball", football: "Football" };
+const LEAGUE_NAMES = { hockey: "NHL", wjc: "World Juniors", soccer: "Premier League", laliga: "La Liga", baseball: "MLB", football: "NFL" };
+const ALL_SPORTS = Object.values(GROUPS).flat();
+let hiddenSports = [];
+try { hiddenSports = JSON.parse(read("hiddenSports") || "[]").filter(s => ALL_SPORTS.includes(s)); } catch { /* show all */ }
+if (ALL_SPORTS.every(s => hiddenSports.includes(s))) hiddenSports = [];
+const isShown = s => !hiddenSports.includes(s);
+const groupOf = s => Object.keys(GROUPS).find(g => GROUPS[g].includes(s));
+// The league to open in a group: the one used last if it's still shown, otherwise its first shown one.
+const leagueIn = (group, last) => GROUPS[group].includes(last) && isShown(last) ? last : GROUPS[group].find(isShown);
+// When the current league is turned off: another league of the same sport, or the first shown.
+const fallback = s => leagueIn(groupOf(s), s) || ALL_SPORTS.find(isShown);
 // True for the website version, which has no PC behind it.
 const HOSTED = document.documentElement.hasAttribute("data-hosted");
 // Friendlier names for the feed's abbreviations; anything else is shown as is.
@@ -68,6 +84,7 @@ function loadSettings() {
   try { Object.assign(settings, JSON.parse(read(SPORTS[sport].saved) || "{}")); } catch { /* defaults */ }
 }
 if (read("sport") in SPORTS) sport = read("sport");
+if (!isShown(sport)) sport = fallback(sport);
 if (isSoccer()) write("league", sport);
 if (isHockey()) write("hockeyLeague", sport);
 loadSettings();
@@ -292,6 +309,7 @@ function renderHot() {
 
 function renderGames() {
   document.body.classList.toggle("hot", settings.hot);
+  showFilters();
   $("national-text").textContent = settings.home ? "National or my local TV only" : "National TV only";
   $("hot").setAttribute("aria-pressed", settings.hot);
   if (settings.hot && data.games.length) return renderHot();
@@ -559,10 +577,53 @@ function choose(next) {
 }
 for (const b of document.querySelectorAll("[data-sport]")) b.addEventListener("click", () => choose(b.dataset.sport));
 $("soccer").addEventListener("click", () => {
-  if (!isSoccer()) choose(read("league") in SPORTS ? read("league") : "soccer");
+  if (!isSoccer()) choose(leagueIn("soccer", read("league")));
 });
 $("hockey").addEventListener("click", () => {
-  if (!isHockey()) choose(read("hockeyLeague") === "wjc" ? "wjc" : "hockey");
+  if (!isHockey()) choose(leagueIn("hockey", read("hockeyLeague")));
+});
+
+function applySports() {
+  for (const b of document.querySelectorAll("[data-group]")) b.hidden = !GROUPS[b.dataset.group].some(isShown);
+  for (const row of document.querySelectorAll(".leagues")) {
+    const buttons = [...row.querySelectorAll("button")];
+    for (const b of buttons) b.hidden = !isShown(b.dataset.sport);
+    row.classList.toggle("single", buttons.filter(b => !b.hidden).length < 2);  // no choice to make
+  }
+  for (const row of document.querySelectorAll(".sports:not(.views)")) {
+    const buttons = [...row.querySelectorAll("button")], seen = buttons.filter(b => !b.hidden);
+    for (const b of buttons) b.classList.toggle("first", b === seen[0]), b.classList.toggle("last", b === seen.at(-1));
+  }
+}
+
+function renderSportList() {
+  const onCount = ALL_SPORTS.filter(isShown).length;
+  $("sport-list").replaceChildren(...Object.entries(GROUPS).map(([group, leagues]) => el("fieldset", "",
+    el("legend", "", GROUP_NAMES[group]),
+    ...leagues.map(s => {
+      const box = el("input"); box.type = "checkbox"; box.checked = isShown(s);
+      box.disabled = box.checked && onCount === 1;  // keep at least one
+      box.addEventListener("change", () => {
+        hiddenSports = box.checked ? hiddenSports.filter(x => x !== s) : [...hiddenSports, s];
+        write("hiddenSports", JSON.stringify(hiddenSports));
+        applySports(); renderSportList();
+        if (!isShown(sport)) choose(fallback(sport));
+      });
+      return el("label", "", box, LEAGUE_NAMES[s]);
+    }))));
+}
+$("edit-sports").addEventListener("click", () => { renderSportList(); $("sports").showModal(); });
+
+// The filters fold away under one button; the count says how many are narrowing the list.
+let filtersOpen = read("filtersOpen") === "yes";
+function showFilters() {
+  $("filters").hidden = !filtersOpen;
+  $("filters-toggle").setAttribute("aria-expanded", filtersOpen);
+  const on = [settings.team, settings.min, settings.national].filter(Boolean).length;
+  $("filter-count").textContent = on ? ` · ${on} on` : "";
+}
+$("filters-toggle").addEventListener("click", () => {
+  filtersOpen = !filtersOpen; write("filtersOpen", filtersOpen ? "yes" : "no"); showFilters();
 });
 
 for (const id of ["team", "min", "sort", "region", "home"])
@@ -664,4 +725,5 @@ $("use-phone").addEventListener("click", showPhone);
 if (HOSTED && "serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(console.warn);
 // Phones pause hidden pages, so check for news when the page comes back.
 document.addEventListener("visibilitychange", () => { if (!document.hidden) update(); });
+applySports();
 showSport();

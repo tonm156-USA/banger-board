@@ -24,13 +24,19 @@ h2 { margin: 28px 0 10px; font-size: 1.2rem; }
 .sports button { border-radius: 0; border-left-width: 0; }
 .sports button:first-child { border-radius: 6px 0 0 6px; border-left-width: 1px; }
 .sports button:last-child { border-radius: 0 6px 6px 0; }
+/* Leagues a person has turned off, and the new ends of the row. */
+.sports button[hidden], .leagues.single { display: none !important; }
+.sports button.first { border-radius: 6px 0 0 6px; border-left-width: 1px; }
+.sports button.last { border-radius: 0 6px 6px 0; }
+.sports button.first.last { border-radius: 6px; }
 .sports [aria-pressed=true] { background: var(--ink); color: var(--bg); }
 body.soccer .local-tv, body:not(.hockey) .hockey-only, body:not(.soccer) .soccer-only, body:not(.baseball) .baseball-only,
 body:not(.football) .football-only, body.football .region, body:not(.hockeys) .hockeys-only,
 body:not(.wjc) .wjc-only, body.wjc .home-team { display: none !important; }
 .actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.short-label { display: none; }
 #hot[aria-pressed=true] { background: var(--accent); color: var(--bg); border-color: transparent; }
-.hot .controls > :not(.keep) { display: none; }
+.hot .controls > :not(.keep), .hot .filters > :not(.keep) { display: none; }
 .tv .mine dt, .tv .mine dd { color: var(--ink); font-weight: 600; }
 .tv .mine .quiet { font-weight: 400; }
 h2 .quiet { font-weight: 400; }
@@ -49,7 +55,17 @@ button:hover { border-color: var(--accent); }
 .first-why { font-size: .875rem; }
 
 .controls { display: flex; flex-wrap: wrap; align-items: end; gap: 12px 14px; margin-top: 24px; padding: 14px 0; border-block: 1px solid var(--line); }
-.controls > label:not(.check) { display: grid; gap: 2px; font-size: .8rem; color: var(--quiet); }
+.filters { display: flex; flex-wrap: wrap; align-items: end; gap: 12px 14px; flex-basis: 100%; }
+.filters[hidden] { display: none; }
+.filters > label:not(.check) { display: grid; gap: 2px; font-size: .8rem; color: var(--quiet); }
+#filters-toggle::after { content: " ▾"; }
+#filters-toggle[aria-expanded=true]::after { content: " ▴"; }
+#filters-toggle[aria-expanded=true] { border-color: var(--accent); }
+#filter-count { color: var(--accent); font-weight: 600; }
+#sport-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 8px 16px; margin-bottom: 16px; }
+#sport-list fieldset { border: 1px solid var(--line); border-radius: 8px; margin: 0; padding: 6px 12px 8px; }
+#sport-list legend { font-weight: 600; padding: 0 4px; }
+#sport-list label { display: flex; align-items: center; gap: 8px; min-height: 40px; cursor: pointer; }
 .controls select { font-size: 1rem; color: var(--ink); }
 .week { display: flex; gap: 6px; position: relative; }
 .check { display: flex; align-items: center; gap: 6px; min-height: 40px; }
@@ -160,6 +176,10 @@ a { color: var(--accent); }
   .sports { flex-basis: 100%; }
   .sports button { flex: 1; padding-inline: 4px; }
   .leagues { order: 0; }
+  .actions .long { display: none; }
+  .actions .short-label { display: inline; }
+  .actions { gap: 6px; flex-basis: 100%; }
+  .actions button { flex: 1 1 auto; padding-inline: 6px; }
 }
 @media (max-width: 560px) {
   .team-cell .full, .standings .minor { display: none; }
@@ -168,6 +188,7 @@ a { color: var(--accent); }
   .standings th, .standings td { padding: 7px 6px; }
   .week { width: 100%; }
   .week input { flex: 1; min-width: 0; }
-  .controls > label:not(.check) { flex: 1 1 40%; min-width: 0; }
+  .filters > label:not(.check) { flex: 1 1 40%; min-width: 0; }
+  #filters-toggle { width: 100%; }
   .controls select { width: 100%; }
 }

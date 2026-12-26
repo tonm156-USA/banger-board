@@ -44,6 +44,8 @@ class Feed(unittest.TestCase):
         self.assertEqual((g["state"], g["ending"], g["type"]), ("OFF", None, 2))
         self.assertEqual((g["away"]["abbrev"], g["away"]["score"], g["home"]["score"]), ("NOR", 3, 8))
         self.assertEqual(g["start"], "2026-12-26T18:00:00Z")
+        self.assertTrue(g["home"]["logo"].startswith("https://a.espncdn.com/") and "/cze.png" in g["home"]["logo"])
+        self.assertEqual(game(9, away="XYZ")["away"]["logo"], "")   # no known flag: the code is shown
         # NHL Network for the US; the numbered TSN channel replaces plain "TSN".
         self.assertEqual([(t["network"], t["country"]) for t in g["tv"]], [("NHLN", "US"), ("TSN1", "CA"), ("RDS", "CA")])
 
@@ -65,7 +67,7 @@ class Feed(unittest.TestCase):
 
     def test_playoff_placeholders(self):
         g = game(5, away="TBD", home="TBD", title="Gold Medal Game", date="2027-01-05")
-        self.assertEqual((g["type"], g["home"]["name"]), (3, "To be decided"))
+        self.assertEqual((g["type"], g["home"]["name"], g["home"]["logo"]), (3, "To be decided", ""))
         self.assertEqual(wd.tournament_year([g]), 2027)
 
 
